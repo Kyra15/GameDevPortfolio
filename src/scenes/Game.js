@@ -127,6 +127,11 @@ export class Game extends Phaser.Scene
         this.combo.scale = 4;
         this.combo.texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
         this.combo.refreshBody();
+
+        this.sottovoce = this.physics.add.staticImage(1168, 284, 'sottovoce');
+        this.sottovoce.scale = 4;
+        this.sottovoce.texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+        this.sottovoce.refreshBody();
     }
 
     initMe ()
@@ -153,9 +158,10 @@ export class Game extends Phaser.Scene
         this.nolb.indicator = new Indicator(this, this.nolb.x, this.nolb.y - 144, 'indicatorIcon');
         this.paddle.indicator = new Indicator(this, this.paddle.x, this.paddle.y - 144, 'indicatorIcon');
         this.combo.indicator = new Indicator(this, this.combo.x, this.combo.y - 144, 'indicatorIcon');
+        this.sottovoce.indicator = new Indicator(this, this.sottovoce.x, this.sottovoce.y - 144, 'indicatorIcon');
         this.me.indicator = new Indicator(this, this.me.x, this.me.y - 200, 'indicatorIcon');
 
-        [this.nolb, this.paddle, this.combo, this.me].forEach(target => {
+        [this.nolb, this.paddle, this.combo, this.sottovoce, this.me].forEach(target => {
             target.indicator.setVisible(false);
             this.interactGroup.add(target);
         });
@@ -202,6 +208,7 @@ export class Game extends Phaser.Scene
             case this.nolb: this.enterGame('games/nolb/index.html'); break;
             case this.paddle: this.enterGame('games/paddlemania/index.html'); break;
             case this.combo: this.enterGame('games/combo/index.html'); break;
+            case this.sottovoce: this.enterGame('games/sottovoce/index.html'); break;
             case this.me: this.showDialog(); break;
         }
     }

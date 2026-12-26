@@ -18,6 +18,7 @@ export class Preloader extends Phaser.Scene {
         this.load.image('nolb', 'assets/nolb.png');
         this.load.image('paddle', 'assets/paddle.png');
         this.load.image('combo', 'assets/combo.png');
+        this.load.image('sottovoce', 'assets/sottovoce.png');
         this.load.font('gamjaFlower', 'assets/GamjaFlower-Regular.ttf');
         this.load.json('dialogData', 'assets/script.json');
     }
